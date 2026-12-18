@@ -70,3 +70,23 @@ if (process.env.HEARTLAND_SCORING_SITE_BUILT === '1') {
     assert.doesNotMatch(html, /dependency-free|zero runtime|any EHR|Not FDA-cleared|Peer-reviewed in Cureus|clinical decision support|readmission risk \+ monitoring intensity/i);
   });
 }
+
+test('site coverage is independent of the installed scoring function', () => {
+  const page = read('components/landing/calculator.tsx');
+  assert.match(page, /calculateRiskScore\(input\), \[input\]/);
+  assert.equal((page.match(/<option value="[ULPG]"/g) ?? []).length, 4);
+  assert.match(page, /setCoverage\('U'\)/);
+  assert.match(page, /implementation#resources/);
+  assert.doesNotMatch(page, /localStorage|sessionStorage|fetch\(/);
+});
+
+test('the candidate comparison separates outcomes, geographic context and feasibility', () => {
+  const rows = JSON.parse(read('lib/implementation-comparison.json'));
+  assert.equal(rows.length, 8);
+  const byName = Object.fromEntries(rows.map(row => [row.characteristic, row]));
+  assert.equal(byName['Rurality code as an input'].heartland, 'No');
+  assert.equal(byName['Primary care feasibility'].heartland, 'To be tested');
+  assert.match(byName['Outcome addressed'].heartland, /not an event prediction/);
+  assert.match(byName['Outcome addressed'].shfm, /1-, 2- and 3-year/);
+  assert.match(read('components/landing/reference.tsx'), /comparison.map/);
+});

@@ -1,8 +1,8 @@
 import {
   RISK_VARIABLES,
   CARE_PATHWAYS,
-  COMPARISON_TABLE_DATA,
 } from "heartland-scoring";
+import comparison from "@/lib/implementation-comparison.json";
 
 const CATEGORY_STYLES: Record<string, string> = {
   Clinical: "bg-alert/10 text-alert-deep border-alert/20",
@@ -10,13 +10,6 @@ const CATEGORY_STYLES: Record<string, string> = {
   Cardiac: "bg-amber/10 text-amber-deep border-amber/20",
   Comorbidity: "bg-cool/5 text-cool/80 border-cool/15",
   "Social/Geographic": "bg-sage/10 text-sage-deep border-sage/25",
-};
-
-// Presentation-only corrections for legacy package labels; no scoring changes.
-const FRAMEWORK_LABELS: Record<string, string> = {
-  "Outcome predicted": "Not validated to predict outcomes",
-  "Primary care feasibility": "Not established in clinical use",
-  "Intended use": "Educational implementation-support resource",
 };
 
 /**
@@ -49,13 +42,9 @@ export function Reference() {
               one protocol.
             </h2>
             <p className="mt-6 max-w-md font-editorial text-[15.5px] leading-relaxed text-cool/70">
-              Scoring criteria and pathways below are exported by the installed
-              package. The tables use{" "}
-              <code className="font-mono text-[13px]">RISK_VARIABLES</code>,{" "}
-              <code className="font-mono text-[13px]">CARE_PATHWAYS</code>, and{" "}
-              <code className="font-mono text-[13px]">COMPARISON_TABLE_DATA</code>{" "}
-              . Legacy descriptive comparison labels are clarified here; no
-              scoring weights or thresholds are changed.
+              The installed package supplies the scoring criteria and care pathways.
+              Table 6 comes from the v3.5.0-rc.1 toolkit draft, pending clinical review.
+              It compares the purpose of each instrument. The calculator still uses the installed weights and thresholds.
             </p>
           </div>
           <div className="md:col-span-7" />
@@ -166,7 +155,7 @@ export function Reference() {
               HEARTLAND vs existing scores
             </h3>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-stone">
-              Protocol v3.3 · Table 6
+              Toolkit draft · Table 6
             </p>
           </div>
 
@@ -192,7 +181,7 @@ export function Reference() {
                 </tr>
               </thead>
               <tbody>
-                {COMPARISON_TABLE_DATA.map((row, i) => (
+                {comparison.map((row, i) => (
                   <tr
                     key={i}
                     className="border-b border-grid/60 last:border-b-0 transition-colors hover:bg-panel"
@@ -204,7 +193,7 @@ export function Reference() {
                     <td className="py-4 pr-4 text-cool/70">{row.gwtgHf}</td>
                     <td className="py-4 pr-4 text-cool/70">{row.shfm}</td>
                     <td className="py-4 pr-4 font-medium text-cool">
-                      {FRAMEWORK_LABELS[row.characteristic] ?? row.heartland}
+                      {row.heartland}
                     </td>
                   </tr>
                 ))}

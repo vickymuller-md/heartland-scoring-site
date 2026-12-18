@@ -67,6 +67,14 @@ const TIER_STYLES: Record<
 export function Calculator({ packageVersion }: { packageVersion: string }) {
   const [input, setInput] = useState<RiskInput>(INITIAL_INPUT);
 
+  const [coverage, setCoverage] = useState("U");
+  const coverageNotes: Record<string, string> = {
+    U: "Verify the shift, reviewer and backup before relying on this service.",
+    L: "Record the local reviewer, evidence, hours and who covers an absence.",
+    P: "Record which task the partner accepted and when. Keep other tasks with their local owners.",
+    G: "Pause the uncovered activity. Identify an authorized alternative and repeat the exercise.",
+  };
+
   const result = useMemo(() => calculateRiskScore(input), [input]);
 
   function toggle(key: keyof RiskInput) {
@@ -75,6 +83,7 @@ export function Calculator({ packageVersion }: { packageVersion: string }) {
 
   function reset() {
     setInput(INITIAL_INPUT);
+    setCoverage('U');
   }
 
   return (
@@ -85,7 +94,7 @@ export function Calculator({ packageVersion }: { packageVersion: string }) {
     >
       <div className="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-5">
+          <div className="min-w-0 md:col-span-5">
             <p className="font-editorial text-[12.5px] uppercase tracking-[0.18em] text-alert">
               Live calculator
             </p>
@@ -99,8 +108,8 @@ export function Calculator({ packageVersion }: { packageVersion: string }) {
               </span>
             </h2>
             <p className="mt-6 max-w-md font-editorial text-[15.5px] leading-relaxed text-cool/70">
-              This panel imports <code className="font-mono text-[13px]">calculateRiskScore</code>{" "}
-              from <code className="font-mono text-[13px]">heartland-scoring@{packageVersion}</code> exactly
+              This panel imports <code className="break-all font-mono text-[13px]">calculateRiskScore</code>{" "}
+              from <code className="break-all font-mono text-[13px]">heartland-scoring@{packageVersion}</code> exactly
               as a consumer would. Every tick below triggers the same pure
               function the package ships.
             </p>
@@ -128,11 +137,30 @@ export function Calculator({ packageVersion }: { packageVersion: string }) {
                 <path d="M2.5 4 V 8 H 6.5" />
                 <path d="M 13 9 a 5 5 0 1 1 -1.2 -4.1 L 13 6" />
               </svg>
-              Reset all variables
+              Reset variables and coverage
             </button>
+            <aside aria-labelledby="coverage-heading" className="mt-7 space-y-3 rounded-2xl border border-grid bg-terminal p-5 text-sm leading-relaxed text-cool">
+              <p className="text-xs font-semibold uppercase tracking-wide text-signal-deep">Toolkit v3.5.0-rc.1 · Review exercise</p>
+              <h3 id="coverage-heading" className="text-lg font-semibold">Same score, different coverage</h3>
+              <p>Keep the ten fictional inputs fixed. The local reviewer is away. Who can review a follow-up call on this shift?</p>
+              <label className="block font-medium" htmlFor="demo-coverage">Coverage for this task</label>
+              <select id="demo-coverage" className="min-h-12 w-full rounded-lg border border-cool/55 bg-panel px-2 text-base"
+                value={coverage} onChange={event => setCoverage(event.target.value)}>
+                <option value="U">U · Unverified</option>
+                <option value="L">L · Local cover shown</option>
+                <option value="P">P · Partner accepted</option>
+                <option value="G">G · Known gap</option>
+              </select>
+              <p role="status" className="border-l-2 border-signal pl-3">
+                {coverageNotes[coverage]} The score stays at {result.totalScore} of {result.maxScore} points.
+              </p>
+              <p>Site capacity cannot change the score or relax the timing of a clinical plan. The points do not express an event probability. Clinical review is pending.</p>
+              <a className="inline-block font-medium underline underline-offset-4" href="https://heartlandprotocol.org/implementation#resources">Check all eight site functions</a>
+              <a className="block font-medium underline underline-offset-4" href="https://app.heartlandprotocol.org/guide#implementation-readiness">Rehearse the return of a plan</a>
+            </aside>
           </div>
 
-          <div className="md:col-span-7">
+          <div className="min-w-0 md:col-span-7">
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
               <div className="lg:col-span-3">
                 <fieldset className="rounded-2xl border border-grid bg-terminal p-3">
@@ -216,7 +244,7 @@ function ResultCard({ result }: { result: RiskResult }) {
       aria-live="polite"
       className="sticky top-24 rounded-2xl border border-grid bg-terminal p-6"
     >
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-editorial text-[11.5px] uppercase tracking-[0.18em] text-stone">
           HEARTLAND-RS
         </p>

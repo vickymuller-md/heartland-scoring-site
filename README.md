@@ -27,6 +27,14 @@ was published on GitHub and Zenodo (verified 2026-09-30 UTC), but npm and this
 calculator still use v1.0.0. A source archive is not an npm publication or a
 deployment receipt. Article publication does not establish software peer review.
 
+## Coverage exercise
+
+The fictional follow-up example starts unverified. Coverage stays in page memory
+and never enters the score. The candidate comparison is a presentation-only
+snapshot of the app's Table 6 in `lib/implementation-comparison.json`. Check
+it against the application when changing reference content. The source archive,
+installed runtime and toolkit review draft retain separate identities.
+
 ## Software preservation
 
 Software Heritage snapshot (archived 2026-08-25): [`swh:1:snp:d065da40d3ef68cdb8bbd33ca18125a712bbc3ce`](https://archive.softwareheritage.org/swh:1:snp:d065da40d3ef68cdb8bbd33ca18125a712bbc3ce/)
