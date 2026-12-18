@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -55,7 +55,12 @@ test('the gate uses the supported linter and regression suite', () => {
 
 if (process.env.HEARTLAND_SCORING_SITE_BUILT === '1') {
   test('production HTML identifies actual runtime, boundaries, dependencies and archives', () => {
-    const html = read('.next/server/app/index.html');
+    const pages = globSync(['.next/server/app/index.html', '.next/server/route-cache/APP_PAGE/**/index.html'], {
+      cwd: new URL('../', import.meta.url),
+    });
+    const matches = pages.map(read).filter((markup) => markup.includes('id="calculator"'));
+    assert.equal(matches.length, 1, 'Expected one rendered calculator page');
+    const [html] = matches;
     assert.ok(html.includes(`v${installed.version}`));
     assert.match(html, /Synthetic demonstration only/);
     assert.match(html, /npm install heartland-scoring zod/);
