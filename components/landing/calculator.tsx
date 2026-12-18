@@ -154,7 +154,7 @@ export function Calculator({ packageVersion }: { packageVersion: string }) {
               <p role="status" className="border-l-2 border-signal pl-3">
                 {coverageNotes[coverage]} The score stays at {result.totalScore} of {result.maxScore} points.
               </p>
-              <p>Site capacity cannot change the score or relax the timing of a clinical plan. The points do not express an event probability. Clinical review is pending.</p>
+              <p>Site capacity cannot change the score or relax the timing of a clinical plan. The points do not express an event probability.</p>
               <a className="inline-block font-medium underline underline-offset-4" href="https://heartlandprotocol.org/implementation#resources">Check all eight site functions</a>
               <a className="block font-medium underline underline-offset-4" href="https://app.heartlandprotocol.org/guide#implementation-readiness">Rehearse the return of a plan</a>
             </aside>

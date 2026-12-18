@@ -43,7 +43,7 @@ export function Reference() {
             </h2>
             <p className="mt-6 max-w-md font-editorial text-[15.5px] leading-relaxed text-cool/70">
               The installed package supplies the scoring criteria and care pathways.
-              Table 6 comes from the v3.5.0-rc.1 toolkit draft, pending clinical review.
+              Table 6 comes from the v3.5.0-rc.1 toolkit release candidate.
               It compares the purpose of each instrument. The calculator still uses the installed weights and thresholds.
             </p>
           </div>
